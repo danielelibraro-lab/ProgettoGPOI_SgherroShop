@@ -1,42 +1,60 @@
 /* ===== Sgherro: streetwear etico, stile green ===== */
 
 :root {
-  --bosco: #1d3a27;      /* verde profondo: sfondi forti */
-  --muschio: #3f6b3a;    /* verde medio: dettagli */
-  --lime: #b9f03a;       /* accento: azioni e conferme */
-  --carta: #ebe8da;      /* carta riciclata: sfondo pagina */
-  --kraft: #cdb27c;      /* cartone: etichette */
-  --inchiostro: #13201a; /* testo e bordi */
+  --bosco: #171717;       /* nero principale */
+  --muschio: #514638;     /* marrone caldo */
+  --lime: #d8d1c5;        /* sabbia per dettagli e conferme */
+  --carta: #f5f3ee;       /* avorio */
+  --kraft: #e8e2d8;       /* beige chiaro */
+  --inchiostro: #171717;  /* testo */
 
-  --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
-  --testo: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: "Arial", "Helvetica Neue", sans-serif;
+  --testo: "Helvetica Neue", Arial, sans-serif;
 
-  --bordo: 3px solid var(--inchiostro);
-  --ombra: 5px 5px 0 var(--inchiostro);
+  --bordo: 1px solid #dedbd4;
+  --ombra: 0 12px 35px rgba(23, 23, 23, .08);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
 
 body {
   margin: 0;
-  font-family: var(--testo);
-  font-size: 1rem;
-  line-height: 1.5;
   color: var(--inchiostro);
   background: var(--carta);
+  font-family: var(--testo);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
+img {
+  display: block;
+  max-width: 100%;
+}
 
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button, input, select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
 
 :focus-visible {
-  outline: 3px solid var(--lime);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px var(--inchiostro);
+  outline: 2px solid var(--muschio);
+  outline-offset: 4px;
 }
 
 /* ===== Barra in alto ===== */
