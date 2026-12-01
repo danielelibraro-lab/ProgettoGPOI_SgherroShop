@@ -1,0 +1,50 @@
+SGHERROSHOP - ISTRUZIONI DESIGN
+
+Il sito si basa deve avere un aspetto elegante e moderno, le principali ispirazioni sono:
+- Polo Ralph Lauren https://www.ralphlauren.it/
+- Balenciaga https://www.balenciaga.com/it-it
+- Yeezy (come sistema di carrello) https://yeezy.com/
+Ovviamente il sito deve adattarsi a telefoni, tablet e computer
+
+PALETTE COLORI
+Il sito deve avere colori neutrali come in vestiti scelti da DENDIBUR (se non vi piacciono ditemelo)
+NERO
+BEIGE
+GRIGIO
+BEIGE chiarino
+MARRONE
+
+TIPOGRAFIA
+Utilizzare caratteri moderni (sans serif)
+Titoli grandi
+testi secondari piccoli
+Il nome SGHERROSHOP deve avere una forte presenza
+
+PRODOTTI
+Ogni prodotto deve mostrare:
+- Immagine principale
+- Nome del prodotto
+- Prezzo
+- Eventuale categoria
+Quando il mouse passa sopra un prodotto, l'immagine deve cambiare con una seconda fotografia dello stesso articolo.
+
+CARRELLO 
+Il carrello deve comparire in un popup laterale o drawer, deve mostrare:
+- Immagine del prodotto
+- Nome
+- Taglia selezionata
+- Colore selezionato
+- Prezzo
+- Quantità
+L'utente deve poter:
+- Aumentare la quantità.
+- Diminuire la quantità.
+- Rimuovere un prodotto.
+Deve essere presente anche il totale del carrello.
+
+REGOLE
+- Mantenere uno stile coerente in tutte le pagine.
+- Evitare elementi grafici superflui.
+- Utilizzare immagini di buona qualità.
+- Mantenere spaziature uniformi.
+- Dare priorità alla leggibilità e alla semplicità di navigazione.
