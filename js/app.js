@@ -2,7 +2,7 @@
 async function avvia() {
   try {
     // fetch richiede un server web: aprire index.html con doppio clic può bloccare il caricamento.
-    const r = await fetch('./capi.json');
+    const r = await fetch('../js/capi.json');
     if (!r.ok) throw new Error(`Richiesta fallita: ${r.status} ${r.statusText}`);
     capi = await r.json();
     if (!Array.isArray(capi)) throw new Error('capi.json non contiene un array JSON');

@@ -20,7 +20,8 @@ function filtraCapi() {
     (!q || [c.nome, c.colore, c.taglia, c.sesso, c.categoria].join(' ').toLowerCase().includes(q)));
 }
 
-['#search', ...Object.values(CAMPI_FILTRO)].forEach((s) => $(s).addEventListener('input', disegna));
+// Si usa () => disegna() perché disegna() sta in prodotti.js, caricato dopo questo file.
+['#search', ...Object.values(CAMPI_FILTRO)].forEach((s) => $(s).addEventListener('input', () => disegna()));
 
 $('#reset').addEventListener('click', () => {
   $('#search').value = '';
