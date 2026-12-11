@@ -1,0 +1,34 @@
+/* Finestra centrale con i dettagli del capo. */
+.modale {
+  width: min(62rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto;
+  color: var(--bosco); background: var(--carta); border: 0; border-radius: 0 2rem 0 2rem; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+.modale[open] { display: grid; grid-template-columns: 1fr 1fr; animation: apri .3s cubic-bezier(.2, .8, .2, 1); }
+.modale::backdrop { background: rgba(20, 48, 31, .62); backdrop-filter: blur(5px); }
+@keyframes apri { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+
+.m-chiudi { position: absolute; top: .9rem; right: .9rem; z-index: 2; width: 2.4rem; height: 2.4rem; background: var(--carta); border: 1px solid var(--bosco); transition: background .2s, color .2s; }
+.m-chiudi:hover { color: var(--carta); background: var(--bosco); }
+
+.m-foto { background: var(--salvia); }
+.m-foto img { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; }
+.m-foto img.rotta { visibility: hidden; }
+
+.m-info { display: flex; flex-direction: column; justify-content: center; gap: .9rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.m-cat { color: var(--muschio); font-size: .9rem; }
+.m-info h2 { margin: 0; font: 400 clamp(1.7rem, 3.6vw, 2.8rem) / 1 var(--titolo); letter-spacing: -.03em; }
+.m-prezzo { margin: 0 0 .4rem; font: 400 1.6rem var(--titolo); color: var(--foglia); }
+.m-info dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 .6rem; border-top: 1px solid var(--bosco); }
+.m-info dt, .m-info dd { padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+.m-info dt { padding-right: 1.5rem; color: var(--muschio); }
+.m-info dd { margin: 0; text-align: right; font-weight: 500; }
+
+.add { width: 100%; padding: 1rem; font-weight: 600; color: var(--carta); background: var(--bosco); border: 0; transition: background .2s; }
+.add:hover:not(:disabled) { background: var(--foglia); }
+.add.ok { color: var(--bosco); background: var(--salvia); }
+.add:disabled { cursor: not-allowed; color: var(--muschio); background: var(--linea); }
+
+@media (max-width: 720px) {
+  .modale[open] { grid-template-columns: 1fr; }
+  .m-foto img { min-height: 0; aspect-ratio: 1 / 1; }
+}

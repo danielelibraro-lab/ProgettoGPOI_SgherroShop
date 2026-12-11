@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/prodotti.css">
-  <link rel="stylesheet" href="css/carrello.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/prodotti.css">
+  <link rel="stylesheet" href="../css/modale.css">
+  <link rel="stylesheet" href="../css/carrello.css">
 </head>
 <body>
   <header class="top">
@@ -21,16 +22,57 @@
   </header>
 
   <section class="hero">
+    <p class="hero-nota">Collezione 2026, streetwear etico</p>
     <h1>SGHERROSHOP</h1>
-    <p>Streetwear etico in cotone biologico e fibre riciclate. Pochi capi, fatti per durare.</p>
-    <a class="cta" href="#catalogo">Vai al catalogo</a>
+    <div class="hero-corpo">
+      <div class="hero-testo">
+        <p class="hero-lead">Pochi capi, fatti per durare.</p>
+        <p>Felpe, jeans, magliette e scarpe in cotone biologico e fibre riciclate, da portare ogni giorno.</p>
+        <p>Ogni capo nasce da una domanda semplice: servirà ancora tra qualche anno? Se la risposta è sì, entra in collezione.</p>
+        <a class="cta" href="#catalogo">Vai al catalogo</a>
+      </div>
+      <div class="hero-foto" aria-hidden="true">
+        <img src="../Pictures/felpa_nera_uomo.jpg" alt="">
+        <img src="../Pictures/vestito_donna.jpg" alt="">
+        <img src="../Pictures/scarpe_bianche_donna.jpg" alt="">
+      </div>
+    </div>
   </section>
 
-  <ul class="materiali">
-    <li><b>Cotone biologico</b> coltivato senza pesticidi di sintesi</li>
-    <li><b>Poliestere riciclato</b> ricavato da bottiglie in PET</li>
-    <li><b>Filiera tracciata</b> laboratori scelti e pagati il giusto</li>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-pista">
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+      <span>Pochi capi ✦ Fatti per durare ✦ Cotone biologico ✦ Fibre riciclate ✦ </span>
+    </div>
+  </div>
+
+  <section class="manifesto">
+    <h2>Vestirsi bene senza pesare sul pianeta.</h2>
+    <div class="manifesto-testo">
+      <p>La moda veloce produce più vestiti di quanti ne servano e li fa durare poco: molti finiscono in fondo a un cassetto o nella spazzatura dopo pochi utilizzi. Noi partiamo dall’idea opposta, cioè pochi capi essenziali, fatti bene, da indossare per anni.</p>
+      <p>Scegliere un capo che dura è il gesto più semplice per ridurre l’impatto di ciò che si indossa. Per questo lavoriamo con cotone biologico, fibre riciclate e laboratori che conosciamo, e raccontiamo con chiarezza da dove viene ogni capo.</p>
+    </div>
+  </section>
+
+  <ul class="principi">
+    <li><span>01</span><b>Cotone biologico</b>Coltivato senza pesticidi di sintesi e con un uso più attento di acqua e suolo. È morbido sulla pelle e fa bene alla terra.</li>
+    <li><span>02</span><b>Poliestere riciclato</b>Ricavato da bottiglie in PET che altrimenti diventerebbero rifiuti. Lo usiamo solo dove serve resistenza, per far durare di più i capi.</li>
+    <li><span>03</span><b>Filiera tracciata</b>Laboratori scelti e pagati il giusto, vicini quanto possibile. Vestirsi in modo etico significa anche rispettare chi cuce.</li>
   </ul>
+
+  <section class="cura">
+    <h3>Piccoli gesti per far durare un capo</h3>
+    <ul>
+      <li>Lava a 30 gradi e solo quando serve.</li>
+      <li>Asciuga all’aria invece che in asciugatrice.</li>
+      <li>Ripara un bottone o un orlo prima di buttare.</li>
+      <li>Regala o scambia ciò che non usi più.</li>
+    </ul>
+  </section>
 
   <main id="catalogo" class="catalogo">
     <h2>Il catalogo</h2>
@@ -58,6 +100,24 @@
     <p>Meno capi, materiali migliori, nessuna scorciatoia.</p>
   </footer>
 
+  <!-- Finestra centrale con i dettagli del capo -->
+  <dialog id="modale" class="modale" aria-labelledby="m-nome">
+    <button id="m-chiudi" class="m-chiudi" type="button" aria-label="Chiudi la finestra">✕</button>
+    <div class="m-foto"><img id="m-img" alt=""></div>
+    <div class="m-info">
+      <small id="m-cat" class="m-cat"></small>
+      <h2 id="m-nome"></h2>
+      <p id="m-prezzo" class="m-prezzo"></p>
+      <dl>
+        <dt>Colore</dt><dd id="m-colore"></dd>
+        <dt>Taglia</dt><dd id="m-taglia"></dd>
+        <dt>Sesso</dt><dd id="m-sesso"></dd>
+        <dt>Disponibili</dt><dd id="m-disp"></dd>
+      </dl>
+      <button id="m-add" class="add" type="button">Aggiungi al carrello</button>
+    </div>
+  </dialog>
+
   <div id="overlay" class="overlay"></div>
   <aside id="cart" class="cart" aria-hidden="true" aria-label="Carrello">
     <div class="cart-head">
@@ -74,11 +134,12 @@
   </aside>
 
   <!-- L'ordine conta: ogni file usa le funzioni di quelli sopra -->
-  <script src="js/utils.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/filtri.js"></script>
-  <script src="js/prodotti.js"></script>
-  <script src="js/carrello.js"></script>
-  <script src="js/app.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/filtri.js"></script>
+  <script src="../js/prodotti.js"></script>
+  <script src="../js/carrello.js"></script>
+  <script src="../js/modale.js"></script>
+  <script src="../js/app.js"></script>
 </body>
 </html>
