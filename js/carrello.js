@@ -111,3 +111,4 @@ $('#cart-buy').addEventListener('click', () => {
   messaggio(`Acquisto simulato completato: ${n} ${n === 1 ? 'articolo' : 'articoli'}, ${euro(spesa)}.` +
     (esauriti.length ? ` Ora non disponibile: ${esauriti.join(', ')}.` : ''));
 });
+});
