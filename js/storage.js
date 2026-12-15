@@ -1,33 +1,40 @@
-// Tutto ciò che si legge e si scrive nel localStorage: carrello e magazzino.
+// Memoria del browser (localStorage): carrello e quantità residue del magazzino.
+
+// Nome utilizzato come chiave per memorizzare il carrello nel browser.
 const CHIAVE = 'carrello';
+
+// Nome utilizzato come chiave per memorizzare le quantità residue dopo gli acquisti simulati.
 const CHIAVE_MAGAZZINO = 'magazzino';
 
-const leggi = (chiave, vuoto) => {
-  try { return JSON.parse(localStorage.getItem(chiave)) || vuoto; } catch { return vuoto; }
+// Legge il carrello dal localStorage. In caso di dati mancanti o non validi restituisce un array vuoto.
+export const leggiCarrello = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CHIAVE)) || [];
+  } catch {
+    return [];
+  }
 };
 
-// Il carrello è una lista di righe { id, nome, immagine, colore, taglia, prezzo, qty }.
-// Se trova il vecchio formato (un elemento per pezzo) raggruppa i pezzi uguali.
-const leggiCarrello = () => {
-  const righe = [];
-  leggi(CHIAVE, []).forEach((x) => {
-    const r = righe.find((y) => String(y.id) === String(x.id));
-    if (r) r.qty += x.qty || 1; else righe.push({ ...x, qty: x.qty || 1 });
-  });
-  return righe;
+// Salva l'array del carrello nel localStorage, convertendolo in testo JSON.
+export const salvaCarrello = (c) => localStorage.setItem(CHIAVE, JSON.stringify(c));
+
+// Legge le quantità residue salvate dopo gli acquisti simulati, nel formato { id: quantità }.
+export const leggiMagazzino = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CHIAVE_MAGAZZINO)) || {};
+  } catch {
+    return {};
+  }
 };
-const salvaCarrello = (c) => localStorage.setItem(CHIAVE, JSON.stringify(c));
 
-const leggiMagazzino = () => leggi(CHIAVE_MAGAZZINO, {});
-const salvaMagazzino = (m) => localStorage.setItem(CHIAVE_MAGAZZINO, JSON.stringify(m));
+// Salva le quantità residue nel localStorage.
+export const salvaMagazzino = (m) => localStorage.setItem(CHIAVE_MAGAZZINO, JSON.stringify(m));
 
-// Pezzi disponibili: quelli residui salvati, altrimenti la quantità del JSON.
-const disponibili = (c) => {
+// Quantità disponibile di un capo: usa quella residua salvata, altrimenti quella scritta nel JSON.
+export const disponibili = (c) => {
   const q = Number(leggiMagazzino()[c.id] ?? c.quantita);
   return Number.isFinite(q) ? Math.max(q, 0) : 0;
 };
 
-// Pezzi di un capo già nel carrello, numero totale di pezzi e totale in euro.
-const nelCarrello = (id) => (leggiCarrello().find((x) => String(x.id) === String(id)) || {}).qty || 0;
-const contaPezzi = (c) => c.reduce((t, x) => t + x.qty, 0);
-const totale = (c) => c.reduce((t, x) => t + (+x.prezzo || 0) * x.qty, 0);
+// Conta quanti pezzi di un capo sono già nel carrello.
+export const nelCarrello = (id) => leggiCarrello().filter((x) => String(x.id) === String(id)).length;

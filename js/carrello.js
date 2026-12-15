@@ -1,114 +1,116 @@
-// Carrello: righe con quantità, pannello laterale e acquisto simulato.
-const trovaCapo = (id) => capi.find((c) => String(c.id) === String(id));
+// Carrello: pannello laterale, quantità, rimozione e svuotamento.
+import { $, esc, euro, img } from './utils.js';
+import { leggiCarrello, salvaCarrello, disponibili, nelCarrello } from './storage.js';
+import { capi } from './dati.js';
 
-// Aggiunge un pezzo (o ne aumenta la quantità). Restituisce false se non ce ne sono altri.
-function aggiungiAlCarrello(capo) {
+// Raggruppa i pezzi del carrello per capo: [{ ...capo, n }].
+export function raggruppa(c) {
+  const g = [];
+  c.forEach((x) => {
+    const r = g.find((y) => String(y.id) === String(x.id));
+    r ? r.n++ : g.push({ ...x, n: 1 });
+  });
+  return g;
+}
+
+// Totale in euro di un elenco di pezzi del carrello.
+export const totale = (c) => c.reduce((t, x) => t + (+x.prezzo || 0), 0);
+
+// Aggiunge un pezzo del capo al carrello. Restituisce false se non ce ne sono più di disponibili.
+export function aggiungiAlCarrello(capo) {
   if (nelCarrello(capo.id) >= disponibili(capo)) return false;
+
   const carrello = leggiCarrello();
-  const riga = carrello.find((x) => String(x.id) === String(capo.id));
-  if (riga) riga.qty++;
-  else carrello.push({ id: capo.id, nome: capo.nome, immagine: capo.immagine, colore: capo.colore, taglia: capo.taglia, prezzo: capo.prezzo, qty: 1 });
+  carrello.push({
+    id: capo.id,
+    nome: capo.nome,
+    immagine: capo.immagine,
+    colore: capo.colore,
+    taglia: capo.taglia,
+    prezzo: capo.prezzo
+  });
   salvaCarrello(carrello);
   aggiornaCarrello();
 
-  const cb = $('#cart-btn'); // riavvia la piccola animazione del pulsante
-  cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
+  // Riavvia l'animazione del pulsante del carrello.
+  const cb = $('#cart-btn');
+  cb.classList.remove('bump');
+  void cb.offsetWidth;
+  cb.classList.add('bump');
   return true;
 }
 
-// Mostra un messaggio nel carrello (errore = true per lo stile di avviso).
-function messaggio(testo, errore = false) {
+// Mostra un messaggio nel carrello; con errore = true usa lo stile di avviso.
+export function messaggio(testo, errore = false) {
   const m = $('#cart-msg');
   m.textContent = testo;
   m.classList.toggle('errore', errore);
 }
 
-// Ridisegna elenco, contatore e totale.
-function aggiornaCarrello() {
+// Aggiorna il numero degli articoli, il totale e l'elenco mostrato nel carrello.
+export function aggiornaCarrello() {
   const c = leggiCarrello();
-  $('#cart-count').textContent = contaPezzi(c);
-  $('#cart-total').textContent = euro(totale(c));
-  $('#cart-buy').disabled = !c.length;
-  messaggio('');
 
-  $('#cart-list').innerHTML = c.length ? c.map((x, i) => {
-    const capo = trovaCapo(x.id);
-    const max = capo ? disponibili(capo) : x.qty;
-    return `
-    <li>
-      <span class="mini"><img src="${esc(x.immagine)}" alt=""></span>
-      <div class="riga">
-        <strong>${esc(x.nome)}</strong>
-        <small>Colore: ${esc(x.colore)}</small>
-        <small>Taglia: ${esc(x.taglia)}</small>
-        <span class="prezzo">${euro(x.prezzo * x.qty)}</span>
-        <div class="qty">
-          <button type="button" data-azione="meno" data-i="${i}" aria-label="Diminuisci la quantità"${x.qty <= 1 ? ' disabled' : ''}>−</button>
-          <span aria-live="polite">${x.qty}</span>
-          <button type="button" data-azione="piu" data-i="${i}" aria-label="Aumenta la quantità"${x.qty >= max ? ' disabled' : ''}>+</button>
-          <button type="button" class="rm" data-azione="rimuovi" data-i="${i}" aria-label="Rimuovi ${esc(x.nome)}">Rimuovi</button>
-        </div>
-      </div>
-    </li>`;
-  }).join('') : '<li class="vuoto">Il carrello è vuoto.</li>';
+  $('#cart-count').textContent = c.length;
+  $('#cart-buy').disabled = !c.length;
+  $('#cart-clear').hidden = !c.length;
+  messaggio('');
+  $('#cart-total').textContent = euro(totale(c));
+
+  $('#cart-list').innerHTML = c.length
+    ? raggruppa(c).map((x) => `
+      <li>
+        <span class="mini"><img src="${esc(img(x.immagine))}" alt=""></span>
+        <span class="info"><strong>${esc(x.nome)}</strong><small>${esc(x.colore)}, taglia ${esc(x.taglia)}</small><small>${euro(x.prezzo)} · totale ${euro(x.prezzo * x.n)}</small>
+          <span class="qty"><button type="button" data-a="meno" data-id="${esc(x.id)}" aria-label="Diminuisci quantità">−</button><b>${x.n}</b><button type="button" data-a="piu" data-id="${esc(x.id)}" aria-label="Aumenta quantità">+</button>
+          <button class="rm" type="button" data-a="rm" data-id="${esc(x.id)}" aria-label="Rimuovi ${esc(x.nome)}">Rimuovi</button></span>
+        </span>
+      </li>`).join('')
+    : '<li class="vuoto">Il carrello è vuoto. Apri un capo e aggiungilo.</li>';
 }
 
-// Pulsanti − + e Rimuovi di ogni riga.
-$('#cart-list').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-azione]');
-  if (!b) return;
-  const c = leggiCarrello();
-  const riga = c[+b.dataset.i];
-  if (!riga) return;
-
-  if (b.dataset.azione === 'rimuovi') c.splice(+b.dataset.i, 1);
-  else if (b.dataset.azione === 'meno' && riga.qty > 1) riga.qty--;
-  else if (b.dataset.azione === 'piu') {
-    const capo = trovaCapo(riga.id);
-    if (capo && riga.qty < disponibili(capo)) riga.qty++;
-  }
-  salvaCarrello(c);
-  aggiornaCarrello();
-});
-
-// Apre o chiude il pannello laterale.
-function mostraCarrello(aperto) {
+// Apre o chiude il pannello laterale del carrello.
+export function mostraCarrello(aperto) {
   $('#cart').classList.toggle('open', aperto);
   $('#overlay').classList.toggle('open', aperto);
   $('#cart').setAttribute('aria-hidden', String(!aperto));
 }
-$('#cart-btn').addEventListener('click', () => mostraCarrello(true));
-$('#cart-close').addEventListener('click', () => mostraCarrello(false));
-$('#overlay').addEventListener('click', () => mostraCarrello(false));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') mostraCarrello(false); });
 
-$('#cart-clear').addEventListener('click', () => { salvaCarrello([]); aggiornaCarrello(); });
+// Collega i pulsanti e il pannello scuro alle funzioni del carrello.
+export function inizializzaCarrello() {
+  $('#cart-btn').addEventListener('click', () => mostraCarrello(true));
+  $('#cart-close').addEventListener('click', () => mostraCarrello(false));
+  $('#overlay').addEventListener('click', () => mostraCarrello(false));
 
-// Acquisto simulato: se i pezzi bastano li toglie dal magazzino e svuota il carrello.
-$('#cart-buy').addEventListener('click', () => {
-  const carrello = leggiCarrello();
-  if (!carrello.length) return;
-
-  const problemi = carrello.filter((x) => { const c = trovaCapo(x.id); return !c || x.qty > disponibili(c); }).map((x) => x.nome);
-  if (problemi.length) {
-    messaggio(`Non disponibile: ${problemi.join(', ')}. Rimuovi il capo dal carrello per continuare.`, true);
-    return;
-  }
-
-  const magazzino = leggiMagazzino();
-  const esauriti = [];
-  carrello.forEach((x) => {
-    const c = trovaCapo(x.id);
-    magazzino[c.id] = disponibili(c) - x.qty;
-    if (magazzino[c.id] === 0) esauriti.push(c.nome);
+  // Svuota completamente il carrello salvato nel browser.
+  $('#cart-clear').addEventListener('click', () => {
+    salvaCarrello([]);
+    aggiornaCarrello();
   });
-  salvaMagazzino(magazzino);
 
-  const spesa = totale(carrello), n = contaPezzi(carrello);
-  salvaCarrello([]);
-  aggiornaCarrello();
-  disegna();
-  messaggio(`Acquisto simulato completato: ${n} ${n === 1 ? 'articolo' : 'articoli'}, ${euro(spesa)}.` +
-    (esauriti.length ? ` Ora non disponibile: ${esauriti.join(', ')}.` : ''));
-});
-});
+  // Gestisce i pulsanti del carrello: aumenta, diminuisce o rimuove un capo.
+  $('#cart-list').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-a]');
+    if (!b) return;
+
+    let c = leggiCarrello();
+    const id = b.dataset.id;
+    const capo = capi.find((x) => String(x.id) === id);
+    let avviso = '';
+
+    if (b.dataset.a === 'rm') {
+      c = c.filter((x) => String(x.id) !== id);
+    } else if (b.dataset.a === 'meno') {
+      const i = c.map((x) => String(x.id)).lastIndexOf(id);
+      if (i >= 0) c.splice(i, 1);
+    } else if (capo && nelCarrello(id) < disponibili(capo)) {
+      c.push({ id: capo.id, nome: capo.nome, immagine: capo.immagine, colore: capo.colore, taglia: capo.taglia, prezzo: capo.prezzo });
+    } else {
+      avviso = 'Hai già tutti i pezzi disponibili di questo capo.';
+    }
+
+    salvaCarrello(c);
+    aggiornaCarrello();
+    if (avviso) messaggio(avviso, true);
+  });
+}
