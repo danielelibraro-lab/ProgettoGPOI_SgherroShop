@@ -12,3 +12,4 @@ const euro = (n) => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
 document.addEventListener('error', (e) => {
   if (e.target.tagName === 'IMG') e.target.classList.add('rotta');
 }, true);
+}, true);
