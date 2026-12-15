@@ -7,13 +7,16 @@
   <meta name="description" content="Streetwear etico in materiali ecosostenibili: cotone biologico, fibre riciclate, filiera tracciata.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/prodotti.css">
+  <link rel="stylesheet" href="../css/carrello.css">
 </head>
 <body>
 
   <header class="top">
-    <a class="logo" href="#" aria-label="Sgherro, torna in alto">Sgherro</a>
+    <a class="logo" href="#" aria-label="Sgherro, torna in alto">Sgherro<span>.</span></a>
+    <nav class="nav"><a href="#chi-siamo">Chi siamo</a><a href="#catalogo">Catalogo</a></nav>
     <button id="cart-btn" class="cart-btn" type="button" aria-label="Apri il carrello">
       Carrello <span id="cart-count" class="cart-count">0</span>
     </button>
@@ -29,6 +32,17 @@
       <span class="tag-hole"></span>
       <strong>Fatto<br>per durare</strong>
       <small>Cotone biologico<br>Fibre riciclate</small>
+    </div>
+  </section>
+
+  <section id="chi-siamo" class="intro">
+    <p class="eyebrow">Chi siamo</p>
+    <div class="intro-grid">
+      <h2>Vestiti pensati per durare più di una stagione.</h2>
+      <div>
+        <p>Sgherro nasce da una domanda semplice: perché un capo di streetwear dovrebbe pesare sul pianeta più di quanto serve? Per questo scegliamo pochi modelli, tessuti certificati e laboratori che conosciamo di persona.</p>
+        <p>Ogni felpa, ogni paio di jeans e ogni maglietta è pensato per essere indossato tanto, riparato quando serve e riciclato a fine vita. Meno capi nell'armadio, più cura per ciascuno.</p>
+      </div>
     </div>
   </section>
 
@@ -81,11 +95,46 @@
     <div class="cart-foot">
       <p id="cart-msg" class="cart-msg" aria-live="polite"></p>
       <div class="cart-sum"><span>Totale</span><strong id="cart-total">€ 0,00</strong></div>
-      <button id="cart-buy" class="cart-buy" type="button">Acquista</button>
+      <button id="cart-buy" class="cart-buy" type="button">Vai al checkout</button>
       <button id="cart-clear" class="cart-clear" type="button">Svuota carrello</button>
     </div>
   </aside>
 
-  <script src="app.js"></script>
+  <div id="checkout" class="checkout" aria-hidden="true">
+    <div class="co-panel" role="dialog" aria-modal="true" aria-labelledby="co-titolo">
+      <button id="co-close" class="co-close" type="button" aria-label="Chiudi il checkout">Chiudi</button>
+      <div id="co-form-view">
+        <h2 id="co-titolo">Checkout</h2>
+        <p class="co-demo">Checkout dimostrativo: nessun pagamento reale, i dati inseriti non vengono salvati né inviati.</p>
+        <div class="co-cols">
+          <form id="co-form" class="co-form" autocomplete="off">
+            <fieldset><legend>Dati di consegna</legend>
+              <label>Nome e cognome<input name="nome" required></label>
+              <label>Email<input name="email" type="email" required></label>
+              <label>Indirizzo<input name="indirizzo" required></label>
+              <div class="due"><label>Città<input name="citta" required></label><label>CAP<input name="cap" inputmode="numeric" pattern="[0-9]{5}" title="5 cifre" required></label></div>
+            </fieldset>
+            <fieldset><legend>Pagamento (fittizio)</legend>
+              <label>Numero carta<input name="carta" inputmode="numeric" placeholder="4242 4242 4242 4242" pattern="[0-9 ]{12,19}" required></label>
+              <div class="due"><label>Scadenza<input name="scad" placeholder="MM/AA" pattern="[0-9]{2}/[0-9]{2}" required></label><label>CVC<input name="cvc" inputmode="numeric" pattern="[0-9]{3}" required></label></div>
+            </fieldset>
+            <p id="co-msg" class="cart-msg" aria-live="polite"></p>
+            <button class="cart-buy" type="submit">Paga ora</button>
+          </form>
+          <aside class="co-riepilogo"><h3>Il tuo ordine</h3><ul id="co-list"></ul><div class="cart-sum"><span>Totale</span><strong id="co-total">€ 0,00</strong></div></aside>
+        </div>
+      </div>
+      <div id="co-ok-view" class="co-ok" hidden>
+        <p class="eyebrow">Ordine simulato completato</p>
+        <h2>Grazie!</h2>
+        <p id="co-ok-testo"></p>
+        <ul id="co-ok-list"></ul>
+        <p>Il carrello è stato svuotato.</p>
+        <button id="co-ok-chiudi" class="cta" type="button">Torna al negozio</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
 </body>
 </html>

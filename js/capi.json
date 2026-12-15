@@ -6,7 +6,7 @@
     "colore": "Grigio",
     "taglia": "M",
     "sesso": "Donna",
-    "prezzo": 49.9,
+    "prezzo": 41.9,
     "quantita": 5
   },
   {
@@ -16,7 +16,7 @@
     "colore": "Grigio",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 49.9,
+    "prezzo": 41.9,
     "quantita": 3
   },
   {
@@ -26,7 +26,7 @@
     "colore": "Nero",
     "taglia": "M",
     "sesso": "Donna",
-    "prezzo": 49.9,
+    "prezzo": 41.9,
     "quantita": 0
   },
   {
@@ -36,7 +36,7 @@
     "colore": "Nero",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 49.9,
+    "prezzo": 41.9,
     "quantita": 8
   },
   {
@@ -46,7 +46,7 @@
     "colore": "Denim",
     "taglia": "S",
     "sesso": "Donna",
-    "prezzo": 59.9,
+    "prezzo": 50.9,
     "quantita": 2
   },
   {
@@ -56,7 +56,7 @@
     "colore": "Nero",
     "taglia": "S",
     "sesso": "Donna",
-    "prezzo": 59.9,
+    "prezzo": 50.9,
     "quantita": 1
   },
   {
@@ -66,7 +66,7 @@
     "colore": "Denim",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 59.9,
+    "prezzo": 50.9,
     "quantita": 6
   },
   {
@@ -76,7 +76,7 @@
     "colore": "Nero",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 59.9,
+    "prezzo": 50.9,
     "quantita": 4
   },
   {
@@ -86,7 +86,7 @@
     "colore": "Bianco",
     "taglia": "S",
     "sesso": "Donna",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 12
   },
   {
@@ -96,7 +96,7 @@
     "colore": "Bianco",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 9
   },
   {
@@ -106,7 +106,7 @@
     "colore": "Grigio",
     "taglia": "S",
     "sesso": "Donna",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 7
   },
   {
@@ -116,7 +116,7 @@
     "colore": "Grigio",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 6
   },
   {
@@ -126,7 +126,7 @@
     "colore": "Nero",
     "taglia": "S",
     "sesso": "Donna",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 10
   },
   {
@@ -136,7 +136,7 @@
     "colore": "Nero",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 24.5,
+    "prezzo": 20.9,
     "quantita": 5
   },
   {
@@ -146,7 +146,7 @@
     "colore": "Grigio",
     "taglia": "L",
     "sesso": "Uomo",
-    "prezzo": 39.0,
+    "prezzo": 32.9,
     "quantita": 3
   },
   {
@@ -156,7 +156,7 @@
     "colore": "Bianco",
     "taglia": "42",
     "sesso": "Uomo",
-    "prezzo": 69.0,
+    "prezzo": 58.9,
     "quantita": 2
   },
   {
@@ -166,7 +166,7 @@
     "colore": "Nero",
     "taglia": "42",
     "sesso": "Uomo",
-    "prezzo": 69.0,
+    "prezzo": 58.9,
     "quantita": 5
   },
   {
@@ -176,7 +176,7 @@
     "colore": "Bianco",
     "taglia": "38",
     "sesso": "Donna",
-    "prezzo": 69.0,
+    "prezzo": 58.9,
     "quantita": 4
   },
   {
@@ -186,7 +186,7 @@
     "colore": "Nero",
     "taglia": "38",
     "sesso": "Donna",
-    "prezzo": 69.0,
+    "prezzo": 58.9,
     "quantita": 1
   },
   {
@@ -196,7 +196,7 @@
     "colore": "Nero",
     "taglia": "M",
     "sesso": "Donna",
-    "prezzo": 79.0,
+    "prezzo": 66.9,
     "quantita": 3
   },
   {
@@ -206,7 +206,7 @@
     "colore": "Nero",
     "taglia": "M",
     "sesso": "Donna",
-    "prezzo": 89.0,
+    "prezzo": 75.9,
     "quantita": 2
   }
 ]
